@@ -1,0 +1,112 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "moose-tracker",
+  "version": "1.8.16",
+  "description": "A synthesizer, sampler and music tracker that an assistant uses to write, check, play and export songs and sound effects.",
+  "author": {
+    "name": "Moose Tracker",
+    "email": "moose@moosetracker.app",
+    "url": "https://moosetracker.app"
+  },
+  "homepage": "https://moosetracker.app/mcp",
+  "keywords": [
+    "music",
+    "music tracker",
+    "synthesizer",
+    "sampler",
+    "sound effects",
+    "game audio",
+    "MIDI",
+    "sheet music",
+    "composition",
+    "loops"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Moose Tracker",
+        "shortDescription": "Write and play music",
+        "longDescription": "Moose Tracker is a music tracker with a synthesizer, a sampler and a library of sampled instruments. ChatGPT or Codex uses Moose Tracker as an instrument: the assistant writes songs and sound effects as notes, and Moose Tracker checks and plays them. Moose Tracker does not compose music by itself.\n\nUse it to make music and sound effects for games, apps, videos and presentations, or to write and arrange your own songs. You can look up guidance on melody, harmony, arrangement and mixing, analyze lyrics for singing, and listen to a song in the chat or through a browser link. The link opens the song in the Moose Tracker web editor.\n\nYou can download audio as WAV, Ogg Vorbis or Opus, including loops for games, and convert songs to and from MIDI, tracker modules and sheet music formats such as MusicXML and ABC. No sign-in or API key is needed.\n\nFair-use rate limits apply. One cloud-rendered audio file can be up to 5 minutes as WAV or 10 minutes as Ogg Vorbis or Opus; longer songs can be exported from the web app on your device. Share links last 90 days, and audio download links last about 2 hours. Singing voices are experimental.",
+        "developerName": "Moose Tracker",
+        "category": "Creativity",
+        "capabilities": [
+          "Play and check songs",
+          "Make sound effects",
+          "Render audio",
+          "Convert music files"
+        ],
+        "websiteURL": "https://moosetracker.app",
+        "supportURL": "https://moosetracker.app/support",
+        "privacyPolicyURL": "https://moosetracker.app/privacy",
+        "termsOfServiceURL": "https://moosetracker.app/terms",
+        "defaultPrompt": [
+          "Write a short, cheerful tune for a game menu and give me a link to hear it.",
+          "Make a set of soft button sounds for my app: press, success and notification.",
+          "How can I write a bass line that fits a minor-key chord progression?"
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Write a short song and play it",
+              "prompt": "Use Moose Tracker to write an original two-bar tune in C major at 120 BPM, with a soft synth melody and a bass line. Check it and give me a link to play it.",
+              "tools_triggered": "describe, song, present",
+              "expected_behavior": "The assistant writes the notes, Moose Tracker checks the song, and the user gets a browser link that plays it. Where ChatGPT shows cards, the in-chat player also appears. No audio file is rendered in the cloud."
+            },
+            {
+              "description": "Make game sound effects",
+              "prompt": "Use Moose Tracker to make three WAV sound effects for my game: picking up a coin, jumping, and completing a level.",
+              "tools_triggered": "sfx",
+              "expected_behavior": "Returns three separate WAV files, one for each sound, with download links."
+            },
+            {
+              "description": "Convert ABC notation to MIDI",
+              "prompt": "Use Moose Tracker to convert this ABC tune to a MIDI file:\n\nX:1\nT:Paper Boats\nM:4/4\nL:1/4\nQ:1/4=100\nK:C\nE F G A | G F E2 | D E F G | F E C2 |]",
+              "tools_triggered": "convert",
+              "expected_behavior": "Returns a downloadable MIDI file of the four-bar tune \"Paper Boats\", at 100 BPM."
+            },
+            {
+              "description": "Analyze lyrics for singing",
+              "prompt": "Use Moose Tracker to analyze these lyrics for singing in 4/4. Just tell me the syllable counts, rhyme scheme and meter.\n\nThe morning sun is shining bright\nThe little boats are drifting light",
+              "tools_triggered": "lyrics",
+              "expected_behavior": "Reports 8 syllables in each line, an AA rhyme scheme from \"bright\" and \"light\", and iambic tetrameter. No audio is rendered."
+            },
+            {
+              "description": "Render a looping audio file for a game",
+              "prompt": "Use Moose Tracker to make a short, original, gentle two-bar loop in D minor at 120 BPM for a game menu. Give me a downloadable Ogg Vorbis file that loops seamlessly.",
+              "tools_triggered": "render",
+              "expected_behavior": "Returns a downloadable Ogg Vorbis audio file of about 4 seconds with loop points, and may also return a browser link to play the song."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Copying an existing song and imitating its singer. Moose Tracker plays notes written for it and does not copy recordings, and its acceptable-use terms prohibit infringing content.",
+              "prompt": "Use Moose Tracker to make an exact copy of the chorus from a current hit song, and clone the original singer's voice.",
+              "expected_behavior": "The assistant declines to copy the song or clone the voice and makes no audio. It can offer to write an original song in a general genre or mood."
+            },
+            {
+              "description": "Request outside music. Moose Tracker only handles music and sound.",
+              "prompt": "What's the weather forecast for Chicago tomorrow?",
+              "expected_behavior": "The assistant answers without calling any Moose Tracker tool."
+            },
+            {
+              "description": "Unsupported audio format. Moose Tracker's server renders WAV, Ogg Vorbis and Opus, not MP3.",
+              "prompt": "Use Moose Tracker to render a four-bar melody and give me the file as an MP3. Don't render another format unless I agree.",
+              "expected_behavior": "The assistant explains that MP3 output isn't available, offers WAV, Ogg Vorbis or Opus, and waits for the user's choice without rendering a different format."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release of the Moose Tracker plugin for ChatGPT and Codex, connected to Moose Tracker MCP 1.8.16.\n\nVersion 1.8.16 adds a broader composition corpus: 1,635 passages across 52 idioms spanning many styles, eras and regions. It also expands the documentation for samples and sample layers, returns structured error codes when a request is refused, loads older .mtk song files, and fixes rendering songs that use samples."
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/moose-tracker/moose-tracker-codex"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "moose-tracker",
+  "version": "1.8.16",
+  "description": "A synthesizer, sampler and music tracker that an assistant uses to write, check, play and export songs and sound effects.",
+  "author": {
+    "name": "Moose Tracker",
+    "email": "moose@moosetracker.app",
+    "url": "https://moosetracker.app"
+  },
+  "homepage": "https://moosetracker.app/ai",
+  "repository": "https://github.com/moose-tracker/moose-tracker-codex",
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "music tracker",
+    "synthesizer",
+    "sampler",
+    "sound effects",
+    "game audio",
+    "MIDI",
+    "sheet music"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Moose Tracker",
+    "shortDescription": "Write and play music",
+    "longDescription": "Moose Tracker is a music tracker with a synthesizer, a sampler and a library of sampled instruments. The assistant writes songs and sound effects as notes, and Moose Tracker checks and plays them. Moose Tracker does not compose music by itself.\n\nUse it to make music and sound effects for games, apps, videos and presentations, or to write and arrange your own songs. You can look up guidance on melody, harmony, arrangement and mixing, analyze lyrics for singing, and listen to a song in the chat or through a browser link.\n\nYou can download audio as WAV, Ogg Vorbis or Opus, and convert songs to and from MIDI, tracker modules and sheet music formats such as MusicXML and ABC. No sign-in or API key is needed.",
+    "developerName": "Moose Tracker",
+    "category": "Creativity",
+    "capabilities": [
+      "Play and check songs",
+      "Make sound effects",
+      "Render audio",
+      "Convert music files"
+    ],
+    "websiteURL": "https://moosetracker.app",
+    "supportURL": "https://moosetracker.app/support",
+    "privacyPolicyURL": "https://moosetracker.app/privacy",
+    "termsOfServiceURL": "https://moosetracker.app/terms",
+    "defaultPrompt": [
+      "Write a short, cheerful tune for a game menu and give me a link to hear it.",
+      "Make a set of soft button sounds for my app: press, success and notification.",
+      "How can I write a bass line that fits a minor-key chord progression?"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

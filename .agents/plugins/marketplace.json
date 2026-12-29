@@ -1,0 +1,20 @@
+{
+  "name": "moose-tracker",
+  "interface": {
+    "displayName": "Moose Tracker"
+  },
+  "plugins": [
+    {
+      "name": "moose-tracker",
+      "source": {
+        "source": "local",
+        "path": "./plugins/moose-tracker"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}
