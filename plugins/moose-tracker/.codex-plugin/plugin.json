@@ -1,6 +1,6 @@
 {
   "name": "moose-tracker",
-  "version": "1.8.24",
+  "version": "1.8.25",
   "description": "A synthesizer, sampler and music tracker that an assistant uses to write, check, play and export songs and sound effects.",
   "author": {
     "name": "Moose Tracker",
